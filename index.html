@@ -1,0 +1,621 @@
+# tai-lieu-lien-ket-ion
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành trình khám phá liên kết ion | Hóa học 10</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+  --bg:#edf3fc;
+  --paper:#ffffff;
+  --ice:#dce9fa;
+  --lav:#e9e7fa;
+  --blue:#91a9cc;
+  --steel:#627b9f;
+  --navy:#263751;
+  --text:#34445d;
+  --muted:#71809a;
+  --line:#dce5f1;
+  --shadow:0 16px 45px rgba(57,78,112,.10);
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 8% 4%,#dce9fa 0,transparent 27%),
+    radial-gradient(circle at 95% 30%,#e7e3f8 0,transparent 25%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Be Vietnam Pro',sans-serif;
+  line-height:1.8;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(245,248,253,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(190,205,226,.6);
+}
+.topinner{
+  max-width:1100px;margin:auto;padding:12px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.brand{font-weight:800;color:var(--navy);letter-spacing:1px;font-size:13px}
+.brand span{color:var(--steel)}
+.toplinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toplinks a,.toplinks button{
+  text-decoration:none;border:0;background:transparent;
+  color:var(--steel);font:600 12px 'Be Vietnam Pro';cursor:pointer;
+  padding:7px 10px;border-radius:20px;
+}
+.toplinks a:hover,.toplinks button:hover{background:var(--ice)}
+.progress{height:3px;background:#e1e8f2}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#829fc7,#b4a9dc)}
+.container{max-width:1000px;margin:auto;padding:30px 22px 90px}
+.hero{
+  min-height:490px;padding:65px 7%;border-radius:32px;
+  background:linear-gradient(135deg,#dceafa,#f1effb 65%,#e8f0fb);
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(93,119,159,.18)
+}
+.hero:before{width:330px;height:330px;right:-80px;top:-95px;box-shadow:0 0 0 35px rgba(255,255,255,.13),0 0 0 70px rgba(255,255,255,.1)}
+.hero:after{width:180px;height:180px;right:90px;bottom:-110px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:var(--steel);font-weight:800}
+h1,h2,h3{color:var(--navy);line-height:1.3}
+h1{font:800 clamp(38px,7vw,68px) 'Playfair Display',serif;margin:18px 0}
+.hero p{max-width:650px;color:#52647e;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:30px;padding:12px 20px;
+  background:var(--navy);color:white;text-decoration:none;
+  font:700 13px 'Be Vietnam Pro';cursor:pointer;
+  transition:.2s;box-shadow:0 7px 18px rgba(38,55,81,.14)
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(38,55,81,.2)}
+.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}
+.hero-note{margin-top:35px;font-size:12px;color:var(--muted)}
+.section{padding:72px 0 12px;scroll-margin-top:80px}
+.section-head{margin-bottom:25px}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--steel);font-weight:800}
+h2{font:700 clamp(27px,4vw,39px) 'Playfair Display',serif;margin:8px 0}
+.lead{color:var(--muted);max-width:760px}
+.card{
+  background:rgba(255,255,255,.88);border:1px solid rgba(215,225,239,.9);
+  border-radius:22px;padding:25px;box-shadow:var(--shadow);
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3{font-size:17px;margin:0 0 10px}
+.card p{margin:8px 0;color:#65758e;font-size:14px}
+.number{
+  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:var(--ice);color:var(--steel);font-weight:800;margin-bottom:15px
+}
+.formula{
+  display:inline-block;background:#edf2fa;border:1px solid #dce5f2;
+  color:#263c5a;padding:10px 16px;border-radius:12px;
+  font-weight:800;font-size:19px;letter-spacing:.3px;margin:8px 0
+}
+.formula sub{font-size:65%}
+.formula sup{font-size:65%}
+.note{
+  background:#f0f3fb;border-left:4px solid #9badd0;
+  border-radius:0 14px 14px 0;padding:16px 19px;margin:20px 0;
+  color:#596b86;font-size:14px
+}
+.highlight{color:#536e99;font-weight:800}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.step{background:linear-gradient(135deg,#f3f7fd,#f1effa);padding:20px;border-radius:18px}
+.step b{color:var(--navy)}
+.equation{
+  font-size:18px;font-weight:800;color:#354c6d;
+  background:#f2f5fa;padding:15px;border-radius:14px;
+  text-align:center;margin:14px 0
+}
+.simulator{text-align:center}
+.atomrow{display:flex;align-items:center;justify-content:center;gap:25px;margin:25px 0}
+.atom{
+  width:105px;height:105px;border-radius:50%;display:grid;place-items:center;
+  font-size:24px;font-weight:800;color:var(--navy);
+  background:radial-gradient(circle at 35% 30%,white,#d8e5f7);
+  border:2px solid #b9cbe4;box-shadow:0 8px 22px #cbd7e8
+}
+.atom.cl{background:radial-gradient(circle at 35% 30%,white,#e2def5);border-color:#c8c1e5}
+.arrow{font-size:25px;color:var(--steel)}
+.status{font-size:14px;color:var(--steel);font-weight:700;min-height:28px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.flipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flip{
+  min-height:150px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(140deg,#e9f1fb,#f0edfa);
+  color:var(--navy);padding:20px;text-align:left;cursor:pointer;
+  font:600 14px 'Be Vietnam Pro';transition:.2s
+}
+.flip:hover{transform:translateY(-4px)}
+.flip strong{display:block;font-size:17px;margin-bottom:9px}
+.flip small{color:var(--muted)}
+.quizbox{margin:15px 0;padding:22px;border-radius:18px;background:#f3f6fb;border:1px solid var(--line)}
+.quizbox h3{margin-top:0}
+.option{
+  display:block;width:100%;text-align:left;margin:9px 0;padding:12px 15px;
+  background:white;border:1px solid var(--line);border-radius:12px;
+  color:var(--text);font:500 14px 'Be Vietnam Pro';cursor:pointer
+}
+.option:hover{border-color:#91a9cc;background:#f8faff}
+.option.correct{background:#e6f4ed;border-color:#8ac3a5}
+.option.wrong{background:#fff0ef;border-color:#e4a19b}
+.feedback{font-size:13px;font-weight:700;margin-top:10px;min-height:24px}
+.score{font-size:14px;color:var(--steel);font-weight:800}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;background:white;border-radius:15px;overflow:hidden}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{background:#e8eff9;color:var(--navy)}
+.video{
+  background:linear-gradient(120deg,#e2ecfa,#efebf9);
+  border-radius:22px;padding:28px;display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap
+}
+footer{text-align:center;padding:50px 15px;color:var(--muted);font-size:13px}
+footer strong{color:var(--navy)}
+.toc{
+  display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 5px
+}
+.toc a{
+  font-size:12px;text-decoration:none;padding:8px 12px;
+  border-radius:30px;background:#fff;border:1px solid var(--line);color:var(--steel)
+}
+.toc a:hover{background:var(--ice)}
+@media(max-width:700px){
+  .grid,.grid.three,.steps{grid-template-columns:1fr}
+  .flipgrid{grid-template-columns:1fr}
+  .hero{padding:45px 25px;min-height:430px}
+  .toplinks a:nth-child(n+3){display:none}
+  .container{padding-left:15px;padding-right:15px}
+  .atomrow{gap:12px}.atom{width:80px;height:80px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand">CHEMISTRY <span>STUDY NOTES</span></div>
+    <nav class="toplinks">
+      <a href="#muc-luc">Mục lục</a>
+      <a href="#kien-thuc">Kiến thức</a>
+      <a href="#luyen-tap">Luyện tập</a>
+      <a href="https://blang-hi.github.io/hoa-lien-ket-ion/" target="_blank">Sản phẩm A ↗</a>
+    </nav>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+</header>
+
+<main class="container">
+
+<section class="hero" id="dau-trang">
+  <div class="eyebrow">HÓA HỌC 10 · TÀI LIỆU TƯƠNG TÁC</div>
+  <h1>Hành trình<br>khám phá liên kết ion</h1>
+  <p>
+    Từ sự chuyển electron đến mạng tinh thể ion – cùng tìm hiểu cách các
+    nguyên tử hình thành ion, vì sao các ion hút nhau và những tính chất
+    đặc trưng của hợp chất ion.
+  </p>
+  <div class="hero-actions">
+    <a class="btn" href="#khoi-dong">Bắt đầu khám phá ↓</a>
+    <a class="btn light" href="https://blang-hi.github.io/hoa-lien-ket-ion/" target="_blank">
+      Mở bài thuyết trình A ↗
+    </a>
+  </div>
+  <div class="hero-note">CHEMISTRY 10 · IONIC BONDING · LEARN BY EXPLORING</div>
+</section>
+
+<section class="section" id="muc-luc">
+  <div class="section-head">
+    <div class="kicker">YOUR LEARNING JOURNEY</div>
+    <h2>Mục lục hành trình</h2>
+    <p class="lead">Chọn một nội dung để chuyển đến phần tương ứng, hoặc đọc lần lượt từ trên xuống dưới.</p>
+  </div>
+  <div class="toc">
+    <a href="#khoi-dong">01 · Khởi động</a>
+    <a href="#electron">02 · Electron</a>
+    <a href="#ion">03 · Ion</a>
+    <a href="#lien-ket">04 · Liên kết ion</a>
+    <a href="#vidu">05 · Ví dụ</a>
+    <a href="#tinh-the">06 · Mạng tinh thể</a>
+    <a href="#tinh-chat">07 · Tính chất</a>
+    <a href="#ung-dung">08 · Ứng dụng</a>
+    <a href="#luyen-tap">09 · Luyện tập</a>
+  </div>
+</section>
+
+<section class="section" id="khoi-dong">
+  <div class="section-head">
+    <div class="kicker">01 · WARM UP</div>
+    <h2>Một hạt muối nhỏ bé…</h2>
+    <p class="lead">Muối ăn quen thuộc có công thức hóa học NaCl. Nhưng điều gì đã xảy ra ở cấp độ nguyên tử để tạo nên hợp chất này?</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="number">Na</div>
+      <h3>Sodium (Natri)</h3>
+      <p>Nguyên tử sodium có 1 electron ở lớp ngoài cùng. Trong ví dụ này, sodium có xu hướng nhường electron đó.</p>
+      <div class="formula">Na : 2,8,1</div>
+    </article>
+    <article class="card">
+      <div class="number">Cl</div>
+      <h3>Chlorine (Clo)</h3>
+      <p>Nguyên tử chlorine có 7 electron ở lớp ngoài cùng. Trong ví dụ này, chlorine có xu hướng nhận thêm 1 electron.</p>
+      <div class="formula">Cl : 2,8,7</div>
+    </article>
+  </div>
+  <div class="note"><b>Câu hỏi dẫn dắt:</b> Nếu sodium nhường electron cho chlorine, hai nguyên tử sẽ biến đổi thành những hạt nào?</div>
+</section>
+
+<section class="section" id="electron">
+  <div class="section-head">
+    <div class="kicker">02 · BACKGROUND KNOWLEDGE</div>
+    <h2>Electron và lớp vỏ nguyên tử</h2>
+    <p class="lead">Electron là hạt mang điện tích âm, phân bố xung quanh hạt nhân và được sắp xếp thành từng lớp electron.</p>
+  </div>
+  <div class="grid three">
+    <article class="card"><div class="number">K</div><h3>Lớp thứ nhất</h3><p>Lớp K có thể chứa tối đa 2 electron.</p></article>
+    <article class="card"><div class="number">L</div><h3>Lớp thứ hai</h3><p>Lớp L có thể chứa tối đa 8 electron.</p></article>
+    <article class="card"><div class="number">M</div><h3>Lớp thứ ba</h3><p>Trong mô hình đơn giản ở chương trình phổ thông, thường xét tối đa 8 electron lớp ngoài cùng với nhiều nguyên tố nhóm chính.</p></article>
+  </div>
+  <div class="note">Electron lớp ngoài cùng có vai trò quan trọng trong việc hình thành liên kết hóa học. Nhiều nguyên tử có xu hướng nhường, nhận hoặc dùng chung electron để đạt trạng thái bền vững hơn.</div>
+</section>
+
+<section class="section" id="ion">
+  <div class="section-head">
+    <div class="kicker">03 · IONS</div>
+    <h2>Ion là gì?</h2>
+    <p class="lead">Ion là nguyên tử hoặc nhóm nguyên tử mang điện tích do nhường hoặc nhận electron.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="number">+</div>
+      <h3>Cation – ion dương</h3>
+      <p>Nguyên tử nhường electron. Khi đó số proton lớn hơn số electron nên hạt mang điện tích dương.</p>
+      <div class="equation">Na → Na<sup>+</sup> + e<sup>−</sup></div>
+    </article>
+    <article class="card">
+      <div class="number">−</div>
+      <h3>Anion – ion âm</h3>
+      <p>Nguyên tử nhận electron. Khi đó số electron lớn hơn số proton nên hạt mang điện tích âm.</p>
+      <div class="equation">Cl + e<sup>−</sup> → Cl<sup>−</sup></div>
+    </article>
+  </div>
+  <div class="note"><b>Ghi nhớ:</b> Khi nguyên tử nhường hoặc nhận electron, số proton trong hạt nhân không thay đổi. Điện tích của ion phụ thuộc vào sự chênh lệch giữa số proton và số electron.</div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="kicker">INTERACTIVE EXPERIMENT</div>
+    <h2>Thử chuyển electron!</h2>
+    <p class="lead">Bấm nút để quan sát mô phỏng quá trình sodium nhường electron cho chlorine.</p>
+  </div>
+  <div class="card simulator">
+    <div class="atomrow">
+      <div class="atom" id="naAtom">Na</div>
+      <div class="arrow">⟶</div>
+      <div class="atom cl" id="clAtom">Cl</div>
+    </div>
+    <div class="status" id="simStatus">Trạng thái: Na và Cl đang ở dạng nguyên tử trung hòa.</div>
+    <button class="btn" id="transferBtn" onclick="transferElectron()">Chuyển electron</button>
+    <button class="btn light" onclick="resetSim()">Làm lại</button>
+  </div>
+</section>
+
+<section class="section" id="lien-ket">
+  <div class="section-head">
+    <div class="kicker">04 · IONIC BOND</div>
+    <h2>Bản chất của liên kết ion</h2>
+    <p class="lead">Sau khi hình thành ion, điều gì giữ các ion lại với nhau?</p>
+  </div>
+  <div class="card">
+    <h3>Định nghĩa</h3>
+    <p><b>Liên kết ion</b> là liên kết hóa học được hình thành do lực hút tĩnh điện giữa các ion mang điện tích trái dấu.</p>
+    <div class="equation">Na<sup>+</sup> + Cl<sup>−</sup> → NaCl</div>
+    <p>Ion sodium mang điện tích dương và ion chloride mang điện tích âm. Chúng hút nhau do lực hút tĩnh điện.</p>
+  </div>
+  <div class="note">Không nên hiểu liên kết ion chỉ là một cặp ion riêng lẻ. Trong tinh thể NaCl, mỗi ion tương tác với nhiều ion trái dấu xung quanh, tạo thành một mạng tinh thể có trật tự.</div>
+</section>
+
+<section class="section" id="vidu">
+  <div class="section-head">
+    <div class="kicker">05 · EXAMPLES</div>
+    <h2>Khám phá các ví dụ điển hình</h2>
+    <p class="lead">Cùng phân tích quá trình tạo thành một số hợp chất ion quen thuộc.</p>
+  </div>
+  <article class="card">
+    <h3>Ví dụ 1 · Sodium chloride (NaCl)</h3>
+    <div class="steps">
+      <div class="step"><b>Bước 1 – Sodium nhường electron</b><p>Na → Na<sup>+</sup> + e<sup>−</sup></p><p>Na có cấu hình electron 2,8,1. Sau khi nhường 1 electron, Na<sup>+</sup> có cấu hình 2,8.</p></div>
+      <div class="step"><b>Bước 2 – Chlorine nhận electron</b><p>Cl + e<sup>−</sup> → Cl<sup>−</sup></p><p>Cl có cấu hình electron 2,8,7. Sau khi nhận 1 electron, Cl<sup>−</sup> có cấu hình 2,8,8.</p></div>
+    </div>
+    <div class="equation">Na<sup>+</sup> + Cl<sup>−</sup> → NaCl</div>
+  </article>
+  <article class="card" style="margin-top:17px">
+    <h3>Ví dụ 2 · Magnesium oxide (MgO)</h3>
+    <div class="steps">
+      <div class="step"><b>Magnesium nhường 2 electron</b><p>Mg → Mg<sup>2+</sup> + 2e<sup>−</sup></p></div>
+      <div class="step"><b>Oxygen nhận 2 electron</b><p>O + 2e<sup>−</sup> → O<sup>2−</sup></p></div>
+    </div>
+    <div class="equation">Mg<sup>2+</sup> + O<sup>2−</sup> → MgO</div>
+    <p>Tỉ lệ số ion Mg<sup>2+</sup> và O<sup>2−</sup> là 1 : 1 để tổng điện tích bằng 0.</p>
+  </article>
+  <article class="card" style="margin-top:17px">
+    <h3>Ví dụ 3 · Magnesium chloride (MgCl<sub>2</sub>)</h3>
+    <p>Mg nhường 2 electron để tạo Mg<sup>2+</sup>. Mỗi nguyên tử chlorine nhận 1 electron, vì vậy cần 2 nguyên tử chlorine để nhận đủ 2 electron.</p>
+    <div class="equation">Mg → Mg<sup>2+</sup> + 2e<sup>−</sup></div>
+    <div class="equation">2Cl + 2e<sup>−</sup> → 2Cl<sup>−</sup></div>
+    <div class="equation">Mg<sup>2+</sup> + 2Cl<sup>−</sup> → MgCl<sub>2</sub></div>
+  </article>
+  <div class="note"><b>Nguyên tắc viết công thức:</b> Hợp chất ion phải trung hòa về điện. Tổng điện tích dương và tổng điện tích âm phải cân bằng.</div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Hợp chất</th><th>Các ion</th><th>Tỉ lệ ion</th><th>Kiểm tra điện tích</th></tr></thead>
+      <tbody>
+        <tr><td>NaCl</td><td>Na<sup>+</sup>, Cl<sup>−</sup></td><td>1 : 1</td><td>+1 − 1 = 0</td></tr>
+        <tr><td>MgO</td><td>Mg<sup>2+</sup>, O<sup>2−</sup></td><td>1 : 1</td><td>+2 − 2 = 0</td></tr>
+        <tr><td>MgCl<sub>2</sub></td><td>Mg<sup>2+</sup>, Cl<sup>−</sup></td><td>1 : 2</td><td>+2 − 2 = 0</td></tr>
+        <tr><td>Al<sub>2</sub>O<sub>3</sub></td><td>Al<sup>3+</sup>, O<sup>2−</sup></td><td>2 : 3</td><td>+6 − 6 = 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="tinh-the">
+  <div class="section-head">
+    <div class="kicker">06 · CRYSTAL STRUCTURE</div>
+    <h2>Mạng tinh thể ion</h2>
+    <p class="lead">Trong chất rắn ion, các ion dương và ion âm sắp xếp luân phiên theo một trật tự xác định trong không gian.</p>
+  </div>
+  <div class="card">
+    <div class="grid three" style="text-align:center">
+      <div class="formula">Na<sup>+</sup></div><div class="formula">Cl<sup>−</sup></div><div class="formula">Na<sup>+</sup></div>
+      <div class="formula">Cl<sup>−</sup></div><div class="formula">Na<sup>+</sup></div><div class="formula">Cl<sup>−</sup></div>
+      <div class="formula">Na<sup>+</sup></div><div class="formula">Cl<sup>−</sup></div><div class="formula">Na<sup>+</sup></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:12px">Sơ đồ minh họa sự sắp xếp luân phiên, không thể hiện đầy đủ cấu trúc không gian thực tế.</p>
+  </div>
+  <div class="note">Mạng tinh thể ion là cấu trúc gồm rất nhiều ion được sắp xếp có trật tự. Lực hút tĩnh điện giữa các ion trái dấu góp phần duy trì cấu trúc bền vững này.</div>
+</section>
+
+<section class="section" id="tinh-chat">
+  <div class="section-head">
+    <div class="kicker">07 · PROPERTIES</div>
+    <h2>Tính chất đặc trưng của hợp chất ion</h2>
+    <p class="lead">Cấu trúc mạng tinh thể có liên quan chặt chẽ đến những tính chất vật lí của hợp chất ion.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="number">01</div><h3>Nhiệt độ nóng chảy cao</h3><p>Cần cung cấp nhiều năng lượng để thắng lực hút tĩnh điện giữa các ion trong mạng tinh thể.</p></article>
+    <article class="card"><div class="number">02</div><h3>Thường cứng nhưng giòn</h3><p>Khi các lớp ion dịch chuyển, những ion cùng dấu có thể tiến gần nhau và đẩy nhau mạnh, khiến tinh thể dễ vỡ.</p></article>
+    <article class="card"><div class="number">03</div><h3>Dẫn điện khi nóng chảy</h3><p>Khi nóng chảy, các ion có thể chuyển động và mang điện tích.</p></article>
+    <article class="card"><div class="number">04</div><h3>Dẫn điện trong dung dịch</h3><p>Nếu chất tan phân li thành ion trong nước, các ion chuyển động giúp dung dịch dẫn điện.</p></article>
+  </div>
+  <div class="card" style="margin-top:17px">
+    <h3>Vì sao muối rắn không dẫn điện?</h3>
+    <div class="steps">
+      <div class="step"><b>Ở trạng thái rắn</b><p>Các ion bị giữ tại những vị trí xác định trong mạng tinh thể, không thể di chuyển tự do để tạo dòng điện.</p></div>
+      <div class="step"><b>Khi nóng chảy hoặc hòa tan</b><p>Các ion có thể chuyển động. Nhờ đó, chúng mang điện tích và giúp chất dẫn điện.</p></div>
+    </div>
+  </div>
+  <div class="note">Lưu ý: Không phải mọi hợp chất ion đều tan tốt trong nước. Khả năng dẫn điện của dung dịch phụ thuộc vào việc chất có tan và tạo ra các ion chuyển động hay không.</div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="kicker">08 · LEARNING CARDS</div>
+    <h2>Thẻ kiến thức bật mở</h2>
+    <p class="lead">Bấm vào từng thẻ để xem nội dung. Hãy thử tự trả lời trước khi mở đáp án nhé!</p>
+  </div>
+  <div class="flipgrid">
+    <button class="flip" onclick="flipCard(this,'Ion dương (cation) là hạt mang điện tích dương, hình thành khi nguyên tử hoặc nhóm nguyên tử nhường electron.')"><strong>01 · Cation là gì?</strong><small>Chạm để mở đáp án ↗</small></button>
+    <button class="flip" onclick="flipCard(this,'Ion âm (anion) là hạt mang điện tích âm, hình thành khi nguyên tử hoặc nhóm nguyên tử nhận electron.')"><strong>02 · Anion là gì?</strong><small>Chạm để mở đáp án ↗</small></button>
+    <button class="flip" onclick="flipCard(this,'Liên kết ion được hình thành do lực hút tĩnh điện giữa các ion mang điện tích trái dấu.')"><strong>03 · Liên kết ion?</strong><small>Chạm để mở đáp án ↗</small></button>
+    <button class="flip" onclick="flipCard(this,'Hợp chất ion phải trung hòa về điện: tổng điện tích dương bằng độ lớn tổng điện tích âm.')"><strong>04 · Công thức ion?</strong><small>Chạm để mở đáp án ↗</small></button>
+    <button class="flip" onclick="flipCard(this,'Mạng tinh thể ion là sự sắp xếp có trật tự trong không gian của các ion trái dấu.')"><strong>05 · Mạng tinh thể?</strong><small>Chạm để mở đáp án ↗</small></button>
+    <button class="flip" onclick="flipCard(this,'Chất ion ở trạng thái nóng chảy hoặc dung dịch thích hợp có thể dẫn điện vì các ion chuyển động được.')"><strong>06 · Dẫn điện?</strong><small>Chạm để mở đáp án ↗</small></button>
+  </div>
+</section>
+
+<section class="section" id="ung-dung">
+  <div class="section-head">
+    <div class="kicker">09 · REAL LIFE</div>
+    <h2>Liên kết ion quanh ta</h2>
+    <p class="lead">Hợp chất ion không chỉ xuất hiện trong sách giáo khoa mà còn có mặt trong tự nhiên, sản xuất và đời sống.</p>
+  </div>
+  <div class="grid three">
+    <article class="card"><div class="number">NaCl</div><h3>Muối ăn</h3><p>Dùng trong chế biến, bảo quản thực phẩm và nhiều lĩnh vực công nghiệp.</p></article>
+    <article class="card"><div class="number">CaCO₃</div><h3>Calcium carbonate</h3><p>Có trong đá vôi, đá phấn và được sử dụng trong sản xuất vật liệu xây dựng.</p></article>
+    <article class="card"><div class="number">MgO</div><h3>Magnesium oxide</h3><p>Được sử dụng trong một số vật liệu chịu nhiệt.</p></article>
+  </div>
+  <div class="video" style="margin-top:20px">
+    <div>
+      <div class="kicker">VIDEO KHÁM PHÁ</div>
+      <h3>Quan sát quá trình hình thành tinh thể</h3>
+      <p style="font-size:13px;color:var(--muted)">Hãy chú ý đến hình dạng tinh thể, sự sắp xếp có trật tự và quá trình hình thành tinh thể.</p>
+    </div>
+    <a class="btn" href="https://www.youtube.com/watch?v=cfZ6gTTWKI0" target="_blank">▶ Xem video trên YouTube</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="kicker">COMPARE & CONNECT</div>
+    <h2>Liên kết ion và liên kết cộng hóa trị</h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tiêu chí</th><th>Liên kết ion</th><th>Liên kết cộng hóa trị</th></tr></thead>
+      <tbody>
+        <tr><td>Bản chất</td><td>Lực hút tĩnh điện giữa các ion trái dấu</td><td>Các nguyên tử dùng chung một hay nhiều cặp electron</td></tr>
+        <tr><td>Ví dụ</td><td>NaCl, MgO</td><td>H<sub>2</sub>, H<sub>2</sub>O</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">Không phải mọi hợp chất đều chỉ có một loại liên kết. Một số chất có thể chứa cả liên kết ion và liên kết cộng hóa trị.</div>
+</section>
+
+<section class="section" id="luyen-tap">
+  <div class="section-head">
+    <div class="kicker">10 · KNOWLEDGE CHECK</div>
+    <h2>Thử thách kiến thức</h2>
+    <p class="lead">Chọn đáp án đúng cho mỗi câu hỏi. Hệ thống sẽ thông báo kết quả ngay sau khi bạn lựa chọn.</p>
+    <div class="score" id="score">Đã trả lời: 0/8 câu</div>
+  </div>
+  <div id="quiz"></div>
+  <div class="card" id="result" style="display:none;text-align:center;margin-top:20px">
+    <h3>Hoàn thành thử thách!</h3>
+    <div style="font-size:38px;font-weight:800;color:var(--steel)" id="finalScore"></div>
+    <p id="resultText"></p>
+    <button class="btn" onclick="restartQuiz()">Làm lại bài kiểm tra</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="kicker">KEY TAKEAWAYS</div>
+    <h2>Điều cần ghi nhớ</h2>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="number">01</div><h3>Sự tạo thành ion</h3><p>Nguyên tử nhường electron tạo ion dương; nhận electron tạo ion âm.</p></article>
+    <article class="card"><div class="number">02</div><h3>Bản chất liên kết</h3><p>Liên kết ion là lực hút tĩnh điện giữa các ion mang điện tích trái dấu.</p></article>
+    <article class="card"><div class="number">03</div><h3>Cấu trúc tinh thể</h3><p>Các ion sắp xếp có trật tự thành mạng tinh thể ion.</p></article>
+    <article class="card"><div class="number">04</div><h3>Tính chất</h3><p>Chất ion thường có nhiệt độ nóng chảy cao, giòn và dẫn điện khi nóng chảy hoặc trong dung dịch thích hợp.</p></article>
+  </div>
+</section>
+
+<footer>
+  <strong>CHEMISTRY IS EVERYWHERE.</strong>
+  <p>Cảm ơn thầy cô và các bạn đã khám phá tài liệu!</p>
+  <a class="btn" href="https://blang-hi.github.io/hoa-lien-ket-ion/" target="_blank">Quay lại sản phẩm A ↗</a>
+  <p style="margin-top:25px">TÀI LIỆU TƯƠNG TÁC · HÓA HỌC 10 · LIÊN KẾT ION</p>
+  <a href="#dau-trang" style="color:var(--steel)">↑ Trở về đầu trang</a>
+</footer>
+
+</main>
+
+<script>
+/* Thanh tiến trình đọc */
+window.addEventListener('scroll',()=>{
+  const total=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=total>0?(window.scrollY/total)*100:0;
+  document.getElementById('progressBar').style.width=percent+'%';
+});
+
+/* Mô phỏng chuyển electron */
+let transferred=false;
+function transferElectron(){
+  if(transferred)return;
+  transferred=true;
+  document.getElementById('naAtom').innerHTML='Na<sup>+</sup>';
+  document.getElementById('clAtom').innerHTML='Cl<sup>−</sup>';
+  document.getElementById('simStatus').textContent='Đã chuyển electron: Na nhường 1e⁻ và Cl nhận 1e⁻. Hai ion trái dấu được hình thành!';
+  document.getElementById('transferBtn').disabled=true;
+}
+function resetSim(){
+  transferred=false;
+  document.getElementById('naAtom').textContent='Na';
+  document.getElementById('clAtom').textContent='Cl';
+  document.getElementById('simStatus').textContent='Trạng thái: Na và Cl đang ở dạng nguyên tử trung hòa.';
+  document.getElementById('transferBtn').disabled=false;
+}
+
+/* Thẻ kiến thức */
+function flipCard(button,answer){
+  const opened=button.dataset.opened==='true';
+  if(opened){
+    button.innerHTML=button.dataset.original;
+    button.dataset.opened='false';
+  }else{
+    button.dataset.original=button.innerHTML;
+    button.innerHTML='<strong>Đáp án</strong><span>'+answer+'</span><br><small>Chạm để đóng ↺</small>';
+    button.dataset.opened='true';
+  }
+}
+
+/* Câu hỏi trắc nghiệm */
+const questions=[
+ {q:'Ion dương được hình thành khi nguyên tử:',a:['Nhận electron','Nhường electron','Nhận proton','Mất neutron'],c:1,e:'Nguyên tử nhường electron sẽ có số proton lớn hơn số electron, tạo ion dương.'},
+ {q:'Ion âm được hình thành khi nguyên tử:',a:['Nhường electron','Mất proton','Nhận electron','Mất neutron'],c:2,e:'Nguyên tử nhận electron sẽ có số electron lớn hơn số proton, tạo ion âm.'},
+ {q:'Liên kết ion có bản chất là:',a:['Lực hút tĩnh điện giữa các ion trái dấu','Sự dùng chung electron','Lực hút giữa các nguyên tử trung hòa','Sự chuyển proton'],c:0,e:'Liên kết ion hình thành do lực hút tĩnh điện giữa các ion mang điện tích trái dấu.'},
+ {q:'Công thức của hợp chất tạo bởi Mg²⁺ và Cl⁻ là:',a:['MgCl','Mg₂Cl','MgCl₂','Mg₂Cl₃'],c:2,e:'Một ion Mg²⁺ cần hai ion Cl⁻ để tổng điện tích bằng 0.'},
+ {q:'Trong hợp chất MgO, tỉ lệ Mg²⁺ : O²⁻ là:',a:['1 : 2','2 : 1','1 : 1','2 : 3'],c:2,e:'Điện tích +2 và −2 cân bằng theo tỉ lệ 1 : 1.'},
+ {q:'Ở trạng thái rắn, tinh thể ion thường không dẫn điện vì:',a:['Không có ion','Các ion không thể chuyển động tự do','Không có electron trong nguyên tử','Các ion không mang điện'],c:1,e:'Các ion bị giữ ở những vị trí xác định trong mạng tinh thể.'},
+ {q:'Chất ion có thể dẫn điện khi:',a:['Ở trạng thái rắn bất kỳ','Ở trạng thái nóng chảy','Ở mọi trạng thái','Chỉ khi ở dạng tinh thể'],c:1,e:'Khi nóng chảy, các ion có thể chuyển động và mang điện tích.'},
+ {q:'Công thức nào sau đây có tổng điện tích bằng 0?',a:['AlO','Al₂O₃','AlO₂','Al₃O₂'],c:1,e:'2Al³⁺ có tổng điện tích +6; 3O²⁻ có tổng điện tích −6.'}
+];
+let answered=0,correct=0;
+const quiz=document.getElementById('quiz');
+
+function renderQuiz(){
+  quiz.innerHTML='';
+  questions.forEach((item,index)=>{
+    const box=document.createElement('div');
+    box.className='quizbox';
+    box.innerHTML='<h3>Câu '+(index+1)+': '+item.q+'</h3>'+
+      item.a.map((choice,i)=>'<button class="option" data-q="'+index+'" data-a="'+i+'">'+String.fromCharCode(65+i)+'. '+choice+'</button>').join('')+
+      '<div class="feedback" id="feedback'+index+'"></div>';
+    quiz.appendChild(box);
+  });
+  quiz.querySelectorAll('.option').forEach(btn=>{
+    btn.addEventListener('click',()=>chooseAnswer(btn));
+  });
+}
+function chooseAnswer(btn){
+  const qIndex=Number(btn.dataset.q);
+  const aIndex=Number(btn.dataset.a);
+  const item=questions[qIndex];
+  const box=btn.parentElement;
+  if(box.dataset.done==='true')return;
+  box.dataset.done='true';
+  answered++;
+  const buttons=box.querySelectorAll('.option');
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===item.c)b.classList.add('correct');
+  });
+  const feedback=document.getElementById('feedback'+qIndex);
+  if(aIndex===item.c){
+    correct++;
+    feedback.textContent='Chính xác! '+item.e;
+    feedback.style.color='#39835f';
+  }else{
+    btn.classList.add('wrong');
+    feedback.textContent='Chưa chính xác. '+item.e;
+    feedback.style.color='#b35d59';
+  }
+  document.getElementById('score').textContent='Đã trả lời: '+answered+'/8 câu · Đúng: '+correct;
+  if(answered===questions.length)showResult();
+}
+function showResult(){
+  document.getElementById('result').style.display='block';
+  document.getElementById('finalScore').textContent=correct+'/8';
+  let message=correct===8?'Xuất sắc! Bạn đã nắm rất vững kiến thức.':
+    correct>=6?'Rất tốt! Hãy xem lại những câu bạn còn nhầm nhé.':
+    correct>=4?'Bạn đã có nền tảng. Hãy đọc lại phần kiến thức và thử lần nữa.':
+    'Đừng nản nhé! Hãy đọc lại tài liệu rồi làm lại thử thách.';
+  document.getElementById('resultText').textContent=message;
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function restartQuiz(){
+  answered=0;correct=0;
+  document.getElementById('score').textContent='Đã trả lời: 0/8 câu';
+  document.getElementById('result').style.display='none';
+  renderQuiz();
+  document.getElementById('luyen-tap').scrollIntoView({behavior:'smooth'});
+}
+renderQuiz();
+</script>
+</body>
+</html>
